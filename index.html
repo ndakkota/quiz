@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Quiz ACE — FOCO</title>
+  <title>Quiz ACE — FOCO </title>
   <style>
     :root {
       --bg: #0f172a;
@@ -39,13 +39,16 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 18px 14px 48px;
+      padding: 18px 14px 36px;
       line-height: 1.5;
     }
 
     .app {
       width: 100%;
       max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 54px);
     }
 
     header {
@@ -126,7 +129,7 @@
 
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 10px;
       margin-top: 16px;
     }
@@ -149,12 +152,12 @@
 
     .topic-title {
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin-bottom: 4px;
     }
 
     .topic-meta {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
@@ -383,7 +386,7 @@
 
     .gabarito-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
       gap: 8px;
       margin-top: 14px;
     }
@@ -408,6 +411,20 @@
       color: var(--accent);
       font-size: 0.95rem;
     }
+
+    footer {
+      margin-top: auto;
+      padding-top: 22px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -415,9 +432,9 @@
     <header>
       <div class="header-top">
         <div>
-          <div class="eyebrow">Específico ACE &bull; Estilo CETAP & FADESP</div>
-          <h1>Simulado Interativo de Endemias</h1>
-          <p class="subtitle">40 questões revisadas com gabarito comentado — pronto para rodar no celular.</p>
+          <div class="eyebrow">ACE &bull; Estilo CETAP & FADESP</div>
+          <h1>Simulado Interativo Completo</h1>
+          <p class="subtitle">60 questões revisadas (Específico ACE, Português e Matemática) com gabarito comentado.</p>
         </div>
         <button class="btn btn-ghost" id="home-btn" type="button">Início</button>
       </div>
@@ -432,13 +449,13 @@
     <!-- MENU INICIAL -->
     <section id="menu-view" class="card">
       <div class="eyebrow">Escolha um bloco ou faça tudo</div>
-      <h2 style="font-size: 1.15rem; margin-bottom: 4px;">40 questões mais pedidas</h2>
-      <p class="subtitle">Progresso será salvo (offline).</p>
+      <h2 style="font-size: 1.15rem; margin-bottom: 4px;">60 questões de alta incidência</h2>
+      <p class="subtitle">Seu progresso fica salvo automaticamente neste aparelho (funciona offline).</p>
 
       <div class="menu-grid">
         <button class="topic-btn" data-mode="all">
           <div class="topic-title">Simulado Completo</div>
-          <div class="topic-meta">Todas as 40 questões</div>
+          <div class="topic-meta">Todas as 60 questões em sequência</div>
         </button>
         <button class="topic-btn" data-mode="lei">
           <div class="topic-title">Lei 11.350 & Atribuições</div>
@@ -449,12 +466,20 @@
           <div class="topic-meta">10 questões &bull; Aedes, LIRAa e controle</div>
         </button>
         <button class="topic-btn" data-mode="endemias">
-          <div class="topic-title">Outras Endemias (Foco Norte)</div>
+          <div class="topic-title">Outras Endemias (Norte)</div>
           <div class="topic-meta">10 questões &bull; Malária, Chagas, Leishmaniose</div>
         </button>
         <button class="topic-btn" data-mode="vigilancia">
           <div class="topic-title">Vigilância, SUS & EPI</div>
-          <div class="topic-meta">10 questões &bull; PNAB, notificação e segurança</div>
+          <div class="topic-meta">10 questões &bull; Notificação, Leis 8.080/8.142</div>
+        </button>
+        <button class="topic-btn" data-mode="portugues">
+          <div class="topic-title">Língua Portuguesa</div>
+          <div class="topic-meta">10 questões &bull; Ortografia, acentuação e crase</div>
+        </button>
+        <button class="topic-btn" data-mode="matematica">
+          <div class="topic-title">Matemática</div>
+          <div class="topic-meta">10 questões &bull; Porcentagem, regra de 3, razão</div>
         </button>
         <button class="topic-btn" data-mode="wrong">
           <div class="topic-title">Revisar Erros</div>
@@ -514,13 +539,17 @@
     <!-- GABARITO GERAL -->
     <section id="gabarito-view" class="card hidden">
       <div class="eyebrow">Consulta rápida</div>
-      <h2 style="font-size: 1.15rem;">Gabarito Geral (40 questões)</h2>
-      <p class="subtitle">Toque em "Início" para voltar ao simulado.</p>
+      <h2 style="font-size: 1.15rem;">Gabarito Geral (60 questões)</h2>
+      <p class="subtitle">Toque em "Voltar" para retornar ao menu.</p>
       <div class="gabarito-grid" id="gabarito-grid"></div>
       <div class="actions">
         <button class="btn btn-primary" id="close-gabarito-btn" type="button">Voltar</button>
       </div>
     </section>
+
+    <footer>
+      Desenvolvido por <span>Ndakkota</span>
+    </footer>
   </div>
 
   <script>
@@ -621,7 +650,7 @@
         category: "lei",
         topic: "Trabalho de Campo",
         banca: "Estilo CETAP",
-        text: "Ao identificar um imóvel com sintomas suspeitos de dengue ou malária durante a visita, o ACE deve:",
+        text: "Ao identificar um morador com sintomas suspeitos de dengue ou malária durante a visita, o ACE deve:",
         options: [
           "fechar o diagnóstico e iniciar medicação domiciliar.",
           "orientar a procura imediata pela unidade de saúde e notificar/comunicar a equipe conforme o fluxo local.",
@@ -829,7 +858,7 @@
         comment: "Bti e peixes predadores de larvas são exemplos clássicos de controle biológico."
       },
 
-      // --- BLOCO 3: OUTRAS ENDEMIAS — FOCO REGIÃO NORTE (21–30) ---
+      // --- BLOCO 3: OUTRAS ENDEMIAS — FOCO NORTE (21–30) ---
       {
         id: 21,
         category: "endemias",
@@ -1131,13 +1160,316 @@
         ],
         answer: 1,
         comment: "Imóvel fechado nunca deve ser baixado como inspecionado/negativo; deve ser registrado como pendência para tentativa de recuperação."
+      },
+
+      // --- BLOCO 5: LÍNGUA PORTUGUESA (41–50) ---
+      {
+        id: 41,
+        category: "portugues",
+        topic: "Ortografia",
+        banca: "Estilo CETAP / FADESP",
+        text: "Assinale a alternativa em que TODAS as palavras estão grafadas corretamente:",
+        options: [
+          "exceção, privilégio, paralisação.",
+          "excessão, privilégio, paralização.",
+          "exceção, previlégio, paralisação.",
+          "excessão, previlégio, paralização."
+        ],
+        answer: 0,
+        comment: "As grafias corretas são: exceção (com ç), privilégio (com i) e paralisação (com s)."
+      },
+      {
+        id: 42,
+        category: "portugues",
+        topic: "Acentuação Gráfica",
+        banca: "Estilo CETAP",
+        text: "As palavras 'saúde', 'país' e 'baú' são acentuadas pela mesma regra. Qual é ela?",
+        options: [
+          "São todas oxítonas terminadas em vogal.",
+          "Acentua-se o 'i' e o 'u' tônicos quando formam hiato com a vogal anterior, sozinhos na sílaba (ou seguidos de 's').",
+          "São todas proparoxítonas.",
+          "São monossílabos tônicos."
+        ],
+        answer: 1,
+        comment: "Regra do hiato: sa-ú-de, pa-ís, ba-ú têm 'i' ou 'u' tônicos formando hiato com a vogal anterior."
+      },
+      {
+        id: 43,
+        category: "portugues",
+        topic: "Acentuação Gráfica",
+        banca: "Estilo FADESP",
+        text: "De acordo com o Novo Acordo Ortográfico, assinale a alternativa em que a palavra perdeu o acento gráfico:",
+        options: [
+          "ideia",
+          "café",
+          "lâmpada",
+          "saída"
+        ],
+        answer: 0,
+        comment: "Ditongos abertos 'ei' e 'oi' em palavras paroxítonas perderam o acento (ideia, assembleia, heroico, jiboia)."
+      },
+      {
+        id: 44,
+        category: "portugues",
+        topic: "Crase",
+        banca: "Estilo CETAP / FADESP",
+        text: "Assinale a frase em que o uso do acento grave indicativo de crase está CORRETO:",
+        options: [
+          "O agente entregou o relatório à supervisora.",
+          "A equipe foi à campo inspecionar os imóveis.",
+          "Ele se referiu à todas as famílias do bairro.",
+          "O atendimento começa à partir das 8 horas."
+        ],
+        answer: 0,
+        comment: "'Entregou a + a supervisora' = à supervisora. Não se usa crase antes de palavras masculinas (campo), 'todas' ou verbos (partir)."
+      },
+      {
+        id: 45,
+        category: "portugues",
+        topic: "Concordância Verbal",
+        banca: "Estilo CETAP",
+        text: "Assinale a alternativa que está de acordo com a norma padrão quanto à concordância verbal:",
+        options: [
+          "Houveram muitos casos de dengue no último verão.",
+          "Fazem dois anos que a equipe atua nesta área.",
+          "Houve muitos casos de dengue no último verão.",
+          "Existe vários criadouros no terreno baldio."
+        ],
+        answer: 2,
+        comment: "O verbo 'haver' no sentido de existir é impessoal e fica sempre no singular: 'Houve muitos casos'."
+      },
+      {
+        id: 46,
+        category: "portugues",
+        topic: "Uso dos Porquês",
+        banca: "Estilo FADESP",
+        text: "Complete corretamente: 'O agente não conseguiu entrar _____ o portão estava trancado.'",
+        options: [
+          "por que",
+          "porque",
+          "por quê",
+          "porquê"
+        ],
+        answer: 1,
+        comment: "Usa-se 'porque' (junto e sem acento) em explicações e respostas."
+      },
+      {
+        id: 47,
+        category: "portugues",
+        topic: "Pontuação",
+        banca: "Estilo CETAP",
+        text: "Assinale a frase pontuada corretamente:",
+        options: [
+          "Os agentes de endemias, visitaram todos os imóveis.",
+          "Na manhã de hoje, os agentes visitaram todos os imóveis.",
+          "A equipe, entregou o mapa ao coordenador.",
+          "O mosquito, transmite dengue e zika."
+        ],
+        answer: 1,
+        comment: "Não se separa sujeito de verbo com vírgula. Já o adjunto adverbial deslocado no início da frase ('Na manhã de hoje,') é separado por vírgula."
+      },
+      {
+        id: 48,
+        category: "portugues",
+        topic: "Classes de Palavras",
+        banca: "Estilo FADESP",
+        text: "Na frase 'O controle mecânico é a medida mais eficaz', a palavra destacada 'eficaz' exerce função morfológica de:",
+        options: [
+          "substantivo.",
+          "advérbio.",
+          "adjetivo.",
+          "conjunção."
+        ],
+        answer: 2,
+        comment: "'Eficaz' caracteriza o substantivo 'medida', sendo portanto um adjetivo."
+      },
+      {
+        id: 49,
+        category: "portugues",
+        topic: "Regência / Crase",
+        banca: "Estilo CETAP",
+        text: "Assinale a alternativa em que o verbo/expressão está regido corretamente:",
+        options: [
+          "O agente assistiu o filme educativo na unidade.",
+          "A população obedeceu às orientações da vigilância.",
+          "Todos visam o bem-estar coletivo sem necessidade de preposição.",
+          "Ele chegou no bairro às 7h da manhã."
+        ],
+        answer: 1,
+        comment: "Quem obedece, obedece A alguma coisa (exigindo crase em 'às orientações')."
+      },
+      {
+        id: 50,
+        category: "portugues",
+        topic: "Interpretação / Coesão",
+        banca: "Estilo FADESP",
+        text: "No trecho 'A dengue avançou no bairro; entretanto, a equipe conseguiu conter os focos rapidamente', o conectivo 'entretanto' expressa ideia de:",
+        options: [
+          "adição.",
+          "oposição / adversidade.",
+          "conclusão.",
+          "explicação."
+        ],
+        answer: 1,
+        comment: "'Entretanto', 'mas', 'porém', 'todavia' e 'contudo' são conjunções adversativas (ideia de oposição/contraste)."
+      },
+
+      // --- BLOCO 6: MATEMÁTICA (51–60) ---
+      {
+        id: 51,
+        category: "matematica",
+        topic: "Porcentagem",
+        banca: "Estilo CETAP / FADESP",
+        text: "Um agente inspecionou 200 imóveis e encontrou focos de Aedes aegypti em 14 deles. Qual é a porcentagem de imóveis com foco?",
+        options: [
+          "5%",
+          "7%",
+          "10%",
+          "14%"
+        ],
+        answer: 1,
+        comment: "(14 / 200) × 100 = 0,07 × 100 = 7%."
+      },
+      {
+        id: 52,
+        category: "matematica",
+        topic: "Regra de Três Simples",
+        banca: "Estilo CETAP",
+        text: "Se 3 agentes inspecionam 120 imóveis em um dia, quantos imóveis serão inspecionados por 5 agentes no mesmo ritmo de trabalho?",
+        options: [
+          "180 imóveis",
+          "200 imóveis",
+          "220 imóveis",
+          "240 imóveis"
+        ],
+        answer: 1,
+        comment: "Cada agente faz 120 ÷ 3 = 40 imóveis/dia. Logo, 5 agentes fazem 5 × 40 = 200 imóveis."
+      },
+      {
+        id: 53,
+        category: "matematica",
+        topic: "Porcentagem",
+        banca: "Estilo FADESP",
+        text: "Em um município, o número de casos de dengue caiu de 400 em janeiro para 300 em fevereiro. Qual foi o percentual de redução?",
+        options: [
+          "20%",
+          "25%",
+          "30%",
+          "33%"
+        ],
+        answer: 1,
+        comment: "Redução de 100 casos sobre os 400 iniciais: (100 / 400) × 100 = 25%."
+      },
+      {
+        id: 54,
+        category: "matematica",
+        topic: "Razão e Proporção",
+        banca: "Estilo CETAP",
+        text: "Em uma ação comunitária, a razão entre o número de mulheres e homens presentes foi de 3 para 2. Se havia 60 mulheres, quantos homens estavam presentes?",
+        options: [
+          "30 homens",
+          "35 homens",
+          "40 homens",
+          "45 homens"
+        ],
+        answer: 2,
+        comment: "3/2 = 60/H → 3H = 120 → H = 40 homens."
+      },
+      {
+        id: 55,
+        category: "matematica",
+        topic: "Média Aritmética",
+        banca: "Estilo FADESP",
+        text: "Um agente realizou as seguintes visitas em 5 dias: 28, 32, 30, 26 e 34 imóveis. Qual foi a média diária de visitas?",
+        options: [
+          "28 imóveis",
+          "29 imóveis",
+          "30 imóveis",
+          "32 imóveis"
+        ],
+        answer: 2,
+        comment: "Soma: 28 + 32 + 30 + 26 + 34 = 150. Média: 150 ÷ 5 = 30 imóveis/dia."
+      },
+      {
+        id: 56,
+        category: "matematica",
+        topic: "Operações Básicas",
+        banca: "Estilo CETAP",
+        text: "Um frasco contém 1,5 litro de larvicida líquido. Se cada aplicação utiliza 30 ml, quantas aplicações completas podem ser feitas com um frasco?",
+        options: [
+          "30 aplicações",
+          "40 aplicações",
+          "50 aplicações",
+          "60 aplicações"
+        ],
+        answer: 2,
+        comment: "1,5 litro = 1.500 ml. Dividindo por 30 ml: 1.500 ÷ 30 = 50 aplicações."
+      },
+      {
+        id: 57,
+        category: "matematica",
+        topic: "Porcentagem",
+        banca: "Estilo FADESP",
+        text: "Uma equipe recebeu 250 panfletos educativos e distribuiu 80% deles pela manhã. Quantos panfletos restaram para a tarde?",
+        options: [
+          "40 panfletos",
+          "50 panfletos",
+          "60 panfletos",
+          "200 panfletos"
+        ],
+        answer: 1,
+        comment: "Restaram 20% de 250: 0,20 × 250 = 50 panfletos."
+      },
+      {
+        id: 58,
+        category: "matematica",
+        topic: "Unidades de Tempo",
+        banca: "Estilo CETAP",
+        text: "Um curso de formação para ACE teve duração total de 40 horas, com aulas de 4 horas por dia. Em quantos dias o curso foi concluído?",
+        options: [
+          "8 dias",
+          "10 dias",
+          "12 dias",
+          "15 dias"
+        ],
+        answer: 1,
+        comment: "40 ÷ 4 = 10 dias de curso."
+      },
+      {
+        id: 59,
+        category: "matematica",
+        topic: "Regra de Três Inversa",
+        banca: "Estilo FADESP",
+        text: "Uma equipe de 6 agentes leva 10 dias para cobrir um setor inteiro. Mantendo o mesmo ritmo, em quantos dias 12 agentes cobririam o mesmo setor?",
+        options: [
+          "4 dias",
+          "5 dias",
+          "8 dias",
+          "20 dias"
+        ],
+        answer: 1,
+        comment: "Grandezas inversamente proporcionais: dobrando o número de agentes (6 → 12), o tempo cai pela metade (10 → 5 dias)."
+      },
+      {
+        id: 60,
+        category: "matematica",
+        topic: "Perímetro / Área",
+        banca: "Estilo CETAP",
+        text: "Um terreno baldio retangular mede 15 metros de largura por 20 metros de comprimento. Qual é a área total desse terreno?",
+        options: [
+          "70 m²",
+          "150 m²",
+          "300 m²",
+          "350 m²"
+        ],
+        answer: 2,
+        comment: "Área do retângulo = largura × comprimento = 15 × 20 = 300 m²."
       }
     ];
 
     const letters = ["A", "B", "C", "D"];
-    const STORAGE_KEY = "quiz_ace_cetap_fadesp_v1";
+    const STORAGE_KEY = "quiz_ace_cetap_fadesp_v2";
 
-    // Estado persistente: { [questionId]: chosenIndex }
     let savedAnswers = {};
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1325,7 +1657,6 @@
       });
     }
 
-    // Eventos
     document.querySelectorAll(".topic-btn").forEach((btn) => {
       btn.addEventListener("click", () => startQuiz(btn.dataset.mode));
     });
@@ -1377,3 +1708,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("quiz_ace_cetap_fadesp-v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Arquivo quiz_ace_cetap_fadesp-v2.html gerado com sucesso.")
