@@ -2,1145 +2,1378 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz ACE — Estudo Focado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Quiz ACE — FOCO</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --bg-2: #111830;
-      --card: rgba(22, 30, 56, 0.72);
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #eef2ff;
-      --muted: #9aa7c7;
+      --bg: #0f172a;
+      --surface: rgba(30, 41, 59, 0.76);
+      --surface-solid: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #6366f1;
-      --ok: #22c55e;
-      --ok-bg: rgba(34, 197, 94, 0.14);
-      --err: #ef4444;
-      --err-bg: rgba(239, 68, 68, 0.14);
-      --warn: #f59e0b;
-      --radius: 16px;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --err: #fb7185;
+      --err-soft: rgba(251, 113, 133, 0.14);
+      --warn: #fbbf24;
+      --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 15% 15%, #172554 0%, transparent 45%),
-                  radial-gradient(circle at 85% 80%, #1e1b4b 0%, transparent 45%),
-                  var(--bg);
+      background: radial-gradient(circle at 20% 0%, #1e293b 0%, #0f172a 55%, #020617 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
+      justify-content: center;
+      padding: 18px 14px 48px;
       line-height: 1.5;
     }
 
-    .container {
+    .app {
       width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 20px 16px 32px;
-      flex: 1;
+      max-width: 760px;
     }
 
     header {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px;
+      margin-bottom: 14px;
+    }
+
+    .header-top {
       display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
-      flex-shrink: 0;
-    }
-
-    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.8rem; color: var(--muted); }
-
-    .best-badge {
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      display: flex;
+    .badge {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--warn);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-weight: 600;
-      white-space: nowrap;
+      font-size: 0.76rem;
     }
+
+    .badge.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.3); }
+    .badge.err { color: var(--err); border-color: rgba(251, 113, 133, 0.3); }
+    .badge.accent { color: var(--accent); border-color: rgba(56, 189, 248, 0.3); }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      padding: 20px 18px;
     }
 
-    .hidden { display: none !important; }
-
-    .section-title {
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .topics-grid {
+    .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
-      margin-bottom: 20px;
+      margin-top: 16px;
     }
 
     .topic-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 12px;
       text-align: left;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      font-size: 0.88rem;
-      font-weight: 500;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .topic-btn span { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
-    .topic-btn:hover { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.45); }
-    .topic-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.2));
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
-    }
-
-    .qty-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .qty-btn {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(15, 23, 42, 0.58);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.18s ease;
-    }
-
-    .qty-btn.active {
-      background: var(--accent);
-      color: #06101f;
-      border-color: var(--accent);
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border: none;
-      padding: 14px 20px;
       border-radius: 12px;
-      font-size: 1rem;
+      padding: 14px 15px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .topic-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .topic-title {
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
     }
 
-    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
-    .btn-primary:active { transform: translateY(0); }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .topic-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
-
-    .history-box {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    .progress-bar-wrap {
+      margin-bottom: 16px;
     }
 
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .history-item {
+    .progress-info {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      padding: 8px 12px;
-      border-radius: 10px;
+      margin-bottom: 6px;
     }
 
-    .history-item strong { color: var(--text); }
-
-    /* Quiz screen */
-    .quiz-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .pill.score { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
-    .pill.combo { color: var(--warn); border-color: rgba(245, 158, 11, 0.4); }
-
-    .progress-bar {
-      width: 100%;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.08);
+    .progress-track {
+      height: 6px;
+      background: rgba(148, 163, 184, 0.16);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 20px;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.3s ease;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
     }
 
-    .q-topic {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .q-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+    }
+
+    .tag.banca {
       color: var(--accent);
-      margin-bottom: 8px;
+      background: var(--accent-soft);
     }
 
     .q-text {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 600;
-      margin-bottom: 18px;
-      color: #f8fafc;
+      margin-bottom: 16px;
     }
 
     .options {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .opt-btn {
+    .option {
       width: 100%;
       text-align: left;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(15, 23, 42, 0.55);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
       color: var(--text);
-      padding: 13px 15px;
-      border-radius: 12px;
+      font-size: 0.92rem;
       cursor: pointer;
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      font-size: 0.95rem;
-      transition: all 0.16s ease;
+      gap: 11px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .opt-btn:hover:not(:disabled) {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.45);
+    .option:hover:not(:disabled) {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--accent-soft);
     }
 
-    .opt-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.85rem;
+    .option:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
       flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
-    .opt-btn.correct {
-      background: var(--ok-bg);
+    .option.correct {
       border-color: var(--ok);
+      background: var(--ok-soft);
     }
-    .opt-btn.correct .opt-letter { background: var(--ok); color: #052e16; }
 
-    .opt-btn.wrong {
-      background: var(--err-bg);
+    .option.correct .option-letter {
+      background: var(--ok);
+      color: #022c22;
+    }
+
+    .option.wrong {
       border-color: var(--err);
+      background: var(--err-soft);
     }
-    .opt-btn.wrong .opt-letter { background: var(--err); color: #fff; }
 
-    .opt-btn:disabled { cursor: default; }
+    .option.wrong .option-letter {
+      background: var(--err);
+      color: #4c0519;
+    }
 
-    .summary-box {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 12px;
+    .feedback {
+      margin-top: 15px;
+      padding: 12px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: rgba(15, 23, 42, 0.7);
+      font-size: 0.89rem;
+      display: none;
     }
 
-    .summary-box.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.09); }
-    .summary-box.err { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.09); }
+    .feedback.show {
+      display: block;
+    }
 
-    .summary-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .feedback-title {
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .summary-box.ok .summary-head { color: #86efac; }
-    .summary-box.err .summary-head { color: #fca5a5; }
-    .summary-text { font-size: 0.9rem; color: #dbeafe; }
+    .feedback.ok .feedback-title { color: var(--ok); }
+    .feedback.err .feedback-title { color: var(--err); }
 
-    .quiz-actions {
-      margin-top: 16px;
+    .actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
     }
 
-    /* Results screen */
-    .result-hero {
-      text-align: center;
-      padding: 10px 0 20px;
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #7dd3fc;
+      border-color: #7dd3fc;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
     }
 
     .result-score {
-      font-size: 3rem;
+      font-size: 2.3rem;
       font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), #a78bfa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      margin: 18px 0 22px;
-    }
-
-    .stat {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat .val { font-size: 1.35rem; font-weight: 700; }
-    .stat .lbl { font-size: 0.78rem; color: var(--muted); }
-
-    .result-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
+      color: var(--accent);
+      margin: 6px 0 4px;
     }
 
     .review-list {
       margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .review-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.88rem;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
     }
 
-    .review-item .ri-q { font-weight: 600; margin-bottom: 6px; }
-    .review-item .ri-ans { color: #86efac; margin-bottom: 4px; }
-    .review-item .ri-com { color: var(--muted); }
+    .review-item.ok { border-left: 3px solid var(--ok); }
+    .review-item.err { border-left: 3px solid var(--err); }
 
-    footer {
+    .review-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .gabarito-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .gab-cell {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 6px;
       text-align: center;
-      padding: 16px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.82rem;
     }
 
-    @media (max-width: 520px) {
-      .result-btns { grid-template-columns: 1fr; }
-      header { flex-direction: column; align-items: flex-start; }
+    .gab-cell .num {
+      color: var(--muted);
+      font-size: 0.72rem;
+      display: block;
+    }
+
+    .gab-cell .ans {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app">
     <header>
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5"/>
-            <path d="M2 12l10 5 10-5"/>
-          </svg>
-        </div>
+      <div class="header-top">
         <div>
-          <h1>Quiz ACE</h1>
-          <p>Agente de Combate às Endemias</p>
+          <div class="eyebrow">Específico ACE &bull; Estilo CETAP & FADESP</div>
+          <h1>Simulado Interativo de Endemias</h1>
+          <p class="subtitle">40 questões revisadas com gabarito comentado — pronto para rodar no celular.</p>
         </div>
+        <button class="btn btn-ghost" id="home-btn" type="button">Início</button>
       </div>
-      <div class="best-badge" id="bestBadge">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
-        </svg>
-        Recorde: <span id="bestScore">0</span> pts
+      <div class="stats-row">
+        <span class="badge accent" id="total-answered">Respondidas: 0</span>
+        <span class="badge ok" id="total-correct">Acertos: 0</span>
+        <span class="badge err" id="total-wrong">Erros: 0</span>
+        <button class="btn" id="open-gabarito-btn" type="button" style="padding: 5px 10px; font-size: 0.76rem;">Ver gabarito geral</button>
       </div>
     </header>
 
-    <!-- TELA INICIAL -->
-    <main id="homeScreen" class="card">
-      <div class="section-title">1. Escolha a matéria</div>
-      <div class="topics-grid" id="topicsGrid"></div>
+    <!-- MENU INICIAL -->
+    <section id="menu-view" class="card">
+      <div class="eyebrow">Escolha um bloco ou faça tudo</div>
+      <h2 style="font-size: 1.15rem; margin-bottom: 4px;">40 questões de alta incidência</h2>
+      <p class="subtitle">Seu progresso fica salvo automaticamente neste aparelho (offline).</p>
 
-      <div class="section-title">2. Quantidade de perguntas</div>
-      <div class="qty-row" id="qtyRow">
-        <button class="qty-btn active" data-qty="5">5</button>
-        <button class="qty-btn" data-qty="10">10</button>
-        <button class="qty-btn" data-qty="15">15</button>
-        <button class="qty-btn" data-qty="all">Todas</button>
+      <div class="menu-grid">
+        <button class="topic-btn" data-mode="all">
+          <div class="topic-title">Simulado Completo</div>
+          <div class="topic-meta">Todas as 40 questões em sequência</div>
+        </button>
+        <button class="topic-btn" data-mode="lei">
+          <div class="topic-title">Lei 11.350 & Atribuições</div>
+          <div class="topic-meta">10 questões &bull; Legislação e campo</div>
+        </button>
+        <button class="topic-btn" data-mode="vetores">
+          <div class="topic-title">Controle de Vetores</div>
+          <div class="topic-meta">10 questões &bull; Aedes, LIRAa e controle</div>
+        </button>
+        <button class="topic-btn" data-mode="endemias">
+          <div class="topic-title">Outras Endemias (Foco Norte)</div>
+          <div class="topic-meta">10 questões &bull; Malária, Chagas, Leishmaniose</div>
+        </button>
+        <button class="topic-btn" data-mode="vigilancia">
+          <div class="topic-title">Vigilância, SUS & EPI</div>
+          <div class="topic-meta">10 questões &bull; PNAB, notificação e segurança</div>
+        </button>
+        <button class="topic-btn" data-mode="wrong">
+          <div class="topic-title">Revisar Erros</div>
+          <div class="topic-meta" id="wrong-count-label">0 questões para revisar</div>
+        </button>
       </div>
 
-      <button class="btn-primary" id="startBtn">Começar Quiz</button>
-
-      <div class="history-box hidden" id="historyBox">
-        <div class="section-title" style="margin-bottom:4px;">Últimas partidas</div>
-        <div class="history-list" id="historyList"></div>
+      <div class="actions" style="margin-top: 20px; border-top: 1px solid var(--border); padding-top: 14px;">
+        <button class="btn btn-ghost" id="reset-progress-btn" type="button">Zerar progresso salvo</button>
       </div>
-    </main>
+    </section>
 
-    <!-- TELA DO QUIZ -->
-    <section id="quizScreen" class="card hidden">
-      <div class="quiz-top">
-        <div class="pill" id="qCounter">1 / 10</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <div class="pill combo hidden" id="comboPill">Combo x2 (+5)</div>
-          <div class="pill score">Pontos: <span id="scoreDisplay">0</span></div>
+    <!-- QUIZ -->
+    <main id="quiz-view" class="card hidden">
+      <div class="progress-bar-wrap">
+        <div class="progress-info">
+          <span id="progress-label">Questão 1 de 10</span>
+          <span id="session-score">Acertos na sessão: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
         </div>
       </div>
 
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
+      <div class="q-tags">
+        <span class="tag banca" id="q-banca"></span>
+        <span class="tag" id="q-topic"></span>
       </div>
 
-      <span class="q-topic" id="qTopic"></span>
-      <div class="q-text" id="qText"></div>
-      <div class="options" id="optionsBox"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
 
-      <div id="summaryBox" class="summary-box hidden">
-        <div class="summary-head" id="summaryHead"></div>
-        <div class="summary-text" id="summaryText"></div>
+      <div class="feedback" id="feedback">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div id="feedback-text"></div>
       </div>
 
-      <div class="quiz-actions">
-        <button class="btn-secondary" id="quitBtn">Voltar</button>
-        <button class="btn-primary hidden" id="nextBtn" style="width:auto; padding:12px 24px;">Próxima</button>
+      <div class="actions">
+        <button class="btn" id="prev-btn" type="button">Anterior</button>
+        <button class="btn btn-primary" id="next-btn" type="button" disabled>Próxima</button>
       </div>
+    </main>
+
+    <!-- RESULTADO -->
+    <section id="result-view" class="card hidden">
+      <div class="eyebrow">Sessão concluída</div>
+      <h2 id="result-title">Resultado</h2>
+      <div class="result-score" id="final-score">0/0</div>
+      <p class="subtitle" id="final-message"></p>
+      <div class="actions">
+        <button class="btn btn-primary" id="retry-btn" type="button">Refazer esta sessão</button>
+        <button class="btn" id="back-menu-btn" type="button">Escolher outro bloco</button>
+      </div>
+      <div class="review-list" id="review-list"></div>
     </section>
 
-    <!-- TELA DE RESULTADO -->
-    <section id="resultScreen" class="card hidden">
-      <div class="result-hero">
-        <div class="section-title">Resultado Final</div>
-        <div class="result-score" id="finalPoints">0 pts</div>
-        <p id="finalMsg" style="color: var(--muted); margin-top: 6px;"></p>
+    <!-- GABARITO GERAL -->
+    <section id="gabarito-view" class="card hidden">
+      <div class="eyebrow">Consulta rápida</div>
+      <h2 style="font-size: 1.15rem;">Gabarito Geral (40 questões)</h2>
+      <p class="subtitle">Toque em "Início" para voltar ao simulado.</p>
+      <div class="gabarito-grid" id="gabarito-grid"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="close-gabarito-btn" type="button">Voltar</button>
       </div>
-
-      <div class="stats-grid">
-        <div class="stat"><div class="val" id="statCorrect">0</div><div class="lbl">Acertos</div></div>
-        <div class="stat"><div class="val" id="statWrong">0</div><div class="lbl">Erros</div></div>
-        <div class="stat"><div class="val" id="statAcc">0%</div><div class="lbl">Aproveitamento</div></div>
-        <div class="stat"><div class="val" id="statMaxCombo">0</div><div class="lbl">Maior Combo</div></div>
-      </div>
-
-      <div class="result-btns">
-        <button class="btn-primary" id="playAgainBtn">Jogar Novamente</button>
-        <button class="btn-secondary" id="chooseTopicBtn">Outra Matéria</button>
-      </div>
-      <button class="btn-secondary hidden" id="reviewBtn" style="width:100%;">Revisar Erros</button>
-
-      <div class="review-list hidden" id="reviewList"></div>
     </section>
   </div>
 
-  <footer>
-    Desenvolvido por Ndakota • Estudo focado para ACE
-  </footer>
-
   <script>
-    const QUESTIONS = [
-      // Língua Portuguesa
+    const questions = [
+      // --- BLOCO 1: LEI 11.350 & ATRIBUIÇÕES (1–10) ---
       {
-        topic: "Língua Portuguesa",
-        q: "Leia o período: 'Embora algumas famílias apresentem dificuldades para seguir as orientações, o ACS continua realizando ações educativas.' A palavra 'embora' estabelece ideia de:",
-        options: ["Causa.", "Condição.", "Concessão.", "Consequência."],
-        answer: 2,
-        summary: "A conjunção 'embora' introduz ideia de concessão, indicando que um fato ocorre apesar de outro."
-      },
-      {
-        topic: "Língua Portuguesa",
-        q: "Assinale a alternativa em que há concordância verbal correta.",
-        options: [
-          "Os agentes comunitários realiza visitas domiciliares diariamente.",
-          "O agente comunitário realizam visitas domiciliares.",
-          "Os agentes comunitários realizam visitas domiciliares diariamente.",
-          "O agente comunitário realizas visitas domiciliares diariamente."
-        ],
-        answer: 2,
-        summary: "O sujeito 'Os agentes comunitários' está no plural, exigindo o verbo também no plural: 'realizam'."
-      },
-      {
-        topic: "Língua Portuguesa",
-        q: "Assinale a frase em que o emprego da crase está correto.",
-        options: [
-          "O ACS entregou as orientações à família cadastrada.",
-          "O ACS entregou as orientações á família cadastrada.",
-          "O ACS entregou as orientações a à família cadastrada.",
-          "O ACS entregou as orientações a família cadastrada."
-        ],
-        answer: 0,
-        summary: "Ocorre a fusão da preposição 'a' exigida pelo verbo com o artigo feminino 'a' que acompanha 'família', resultando em 'à família'."
-      },
-      {
-        topic: "Língua Portuguesa",
-        q: "Assinale a alternativa em que todas as palavras estão grafadas corretamente.",
-        options: [
-          "Prevenção – consciência – assistência.",
-          "Prevensão – consciência – assistensia.",
-          "Prevenção – conciência – assistência.",
-          "Prevensão – conciência – assistensia."
-        ],
-        answer: 0,
-        summary: "As palavras prevenção, consciência e assistência obedecem à ortografia oficial da Língua Portuguesa."
-      },
-
-      // Noções de Informática
-      {
-        topic: "Noções de Informática",
-        q: "No Windows, qual componente é responsável por realizar cálculos, executar instruções e processar dados?",
-        options: ["Monitor.", "Teclado.", "Processador (CPU).", "Mouse."],
-        answer: 2,
-        summary: "O processador (CPU) executa instruções e processa os dados do computador, sendo o 'cérebro' da máquina."
-      },
-      {
-        topic: "Noções de Informática",
-        q: "No Windows 10 e 11, qual atalho copia o item selecionado?",
-        options: ["Ctrl + X", "Ctrl + Z", "Ctrl + C", "Ctrl + V"],
-        answer: 2,
-        summary: "Ctrl + C copia para a área de transferência. Ctrl + X recorta, Ctrl + V cola e Ctrl + Z desfaz a última ação."
-      },
-      {
-        topic: "Noções de Informática",
-        q: "Um computador exibiu uma tela informando que todos os arquivos foram criptografados e exigiu pagamento para liberá-los. Esse ataque é:",
-        options: ["Spyware.", "Worm.", "Ransomware.", "Firewall."],
-        answer: 2,
-        summary: "Ransomware é o malware que sequestra os arquivos por criptografia e exige pagamento (resgate) para devolvê-los."
-      },
-      {
-        topic: "Noções de Informática",
-        q: "No Microsoft Excel, toda fórmula deve iniciar com o sinal:",
-        options: ["+", "-", "=", "#"],
-        answer: 2,
-        summary: "No Excel, o sinal de igualdade (=) indica ao programa que será realizado um cálculo ou função."
-      },
-
-      // SUS - Leis 8.080 e 8.142
-      {
-        topic: "SUS (Leis 8.080 e 8.142)",
-        q: "O princípio do SUS que garante acesso aos serviços de saúde a todas as pessoas, sem discriminação, é:",
-        options: ["Equidade.", "Integralidade.", "Universalidade.", "Regionalização."],
-        answer: 2,
-        summary: "A universalidade assegura o direito de acesso aos serviços de saúde a toda pessoa, independentemente de renda ou condição social."
-      },
-      {
-        topic: "SUS (Leis 8.080 e 8.142)",
-        q: "O princípio da equidade significa:",
-        options: [
-          "Oferecer exatamente os mesmos recursos para todos.",
-          "Priorizar apenas atendimentos hospitalares.",
-          "Tratar desigualmente os desiguais, conforme suas necessidades.",
-          "Limitar o acesso aos serviços especializados."
-        ],
-        answer: 2,
-        summary: "A equidade busca reduzir desigualdades oferecendo mais atenção e recursos a quem possui maiores necessidades de saúde."
-      },
-      {
-        topic: "SUS (Leis 8.080 e 8.142)",
-        q: "Segundo a Lei nº 8.142/1990, as Conferências de Saúde devem ocorrer ordinariamente:",
-        options: ["Mensalmente.", "Anualmente.", "A cada quatro anos.", "A cada dez anos."],
-        answer: 2,
-        summary: "As Conferências de Saúde ocorrem a cada 4 anos para avaliar a situação de saúde e propor diretrizes para as políticas públicas."
-      },
-      {
-        topic: "SUS (Leis 8.080 e 8.142)",
-        q: "Segundo a Lei nº 8.142/1990, o Conselho de Saúde possui caráter:",
-        options: [
-          "Temporário e consultivo.",
-          "Permanente e deliberativo.",
-          "Provisório e fiscalizador.",
-          "Temporário e normativo."
-        ],
-        answer: 1,
-        summary: "Os Conselhos de Saúde têm caráter permanente e deliberativo, com representação paritária de 50% de usuários."
-      },
-
-      // PNAB
-      {
-        topic: "PNAB",
-        q: "Segundo a PNAB, a estratégia prioritária para expansão, qualificação e consolidação da Atenção Básica é a:",
-        options: ["Vigilância Sanitária.", "Estratégia Saúde da Família.", "Rede Hospitalar.", "Atenção Especializada."],
-        answer: 1,
-        summary: "A Estratégia Saúde da Família (ESF) é a principal estratégia da PNAB para organizar e fortalecer a Atenção Básica."
-      },
-      {
-        topic: "PNAB",
-        q: "O acompanhamento contínuo das mesmas famílias ao longo dos anos caracteriza o atributo da:",
-        options: ["Longitudinalidade do cuidado.", "Regionalização.", "Hierarquização.", "Vigilância Sanitária."],
-        answer: 0,
-        summary: "A longitudinalidade representa o vínculo e o acompanhamento contínuo do usuário pela mesma equipe ao longo do tempo."
-      },
-      {
-        topic: "PNAB",
-        q: "A definição da população sob responsabilidade de uma equipe de saúde recebe o nome de:",
-        options: ["Regionalização.", "Territorialização.", "Adscrição.", "Hierarquização."],
-        answer: 2,
-        summary: "Adscrição é a vinculação da população/famílias de um território definido à responsabilidade sanitária da equipe."
-      },
-
-      // Lei 11.350/2006
-      {
+        id: 1,
+        category: "lei",
         topic: "Lei 11.350/2006",
-        q: "Segundo a Lei nº 11.350/2006, as atividades de ACS e ACE devem ser exercidas exclusivamente no âmbito do:",
-        options: ["Ministério da Educação.", "Sistema Único de Saúde (SUS).", "INSS.", "SUAS."],
-        answer: 1,
-        summary: "A Lei nº 11.350/2006 determina que ACS e ACE atuam exclusivamente no âmbito do SUS."
+        banca: "Estilo CETAP / FADESP",
+        text: "Segundo a Lei nº 11.350/2006, o exercício das atividades de Agente de Combate às Endemias (ACE) dar-se-á exclusivamente no âmbito do:",
+        options: [
+          "Sistema Único de Saúde (SUS), por meio de vínculo direto com órgão ou entidade da administração direta, autárquica ou fundacional.",
+          "setor privado de saúde suplementar, mediante contrato temporário de prestação de serviços.",
+          "Ministério da Agricultura, sendo proibido o vínculo municipal.",
+          "serviço voluntário não remunerado em organizações comunitárias."
+        ],
+        answer: 0,
+        comment: "O art. 2º da Lei nº 11.350/2006 determina que o exercício das atividades de ACE e ACS ocorre exclusivamente no âmbito do SUS, com vínculo direto."
       },
       {
+        id: 2,
+        category: "lei",
         topic: "Lei 11.350/2006",
-        q: "Segundo a Lei nº 11.350/2006, a contratação de ACS e ACE deve ocorrer por meio de:",
+        banca: "Estilo CETAP",
+        text: "De acordo com a Lei nº 11.350/2006 (atualizada), constitui requisito mínimo de escolaridade para o exercício da atividade de ACE:",
         options: [
-          "Nomeação política.",
-          "Concurso de títulos exclusivamente.",
-          "Processo seletivo público.",
-          "Indicação do gestor municipal."
+          "ensino fundamental incompleto.",
+          "ensino médio completo.",
+          "curso superior completo em Biologia ou Saúde Pública.",
+          "ensino fundamental completo, sem possibilidade de exceção."
         ],
-        answer: 2,
-        summary: "O ingresso nas atividades de ACS e ACE exige aprovação em processo seletivo público de provas ou provas e títulos."
+        answer: 1,
+        comment: "A Lei nº 13.595/2018 alterou a Lei 11.350/2006 para exigir ensino médio completo (havendo exceção apenas quando não houver candidato com esse nível na localidade)."
       },
       {
+        id: 3,
+        category: "lei",
         topic: "Lei 11.350/2006",
-        q: "Qual é a principal diferença entre as atribuições do ACS e do ACE?",
+        banca: "Estilo FADESP",
+        text: "Qual alternativa apresenta uma atribuição típica do Agente de Combate às Endemias prevista na Lei nº 11.350/2006?",
         options: [
-          "O ACS atua principalmente junto às famílias/comunidade e o ACE no controle de vetores e endemias.",
-          "Ambos exercem exatamente as mesmas atribuições.",
-          "Apenas o ACE integra o SUS.",
-          "Apenas o ACS realiza atividades externas."
+          "Realizar o cadastramento e atualização das famílias para acompanhamento de pré-natal e vacinação infantil.",
+          "Desenvolver ações educativas e de mobilização da comunidade relativas à prevenção e ao controle de doenças e agravos à saúde.",
+          "Prescrever antimicrobianos em surtos domiciliares.",
+          "Emitir atestados médicos e declarações de óbito."
+        ],
+        answer: 1,
+        comment: "O art. 4º da Lei 11.350/2006 inclui ações de educação em saúde, pesquisa de vetores, eliminação de criadouros e encaminhamento de casos suspeitos."
+      },
+      {
+        id: 4,
+        category: "lei",
+        topic: "Atribuições ACE x ACS",
+        banca: "Estilo CETAP / FADESP",
+        text: "Em relação ao trabalho integrado entre ACE e ACS na mesma base territorial, é correto afirmar que:",
+        options: [
+          "o ACE deve residir obrigatoriamente na área da comunidade em que atuar, assim como o ACS.",
+          "a exigência de residência na área da comunidade desde a publicação do edital aplica-se ao ACS, e não ao ACE.",
+          "ambos são proibidos de trocar informações sobre imóveis com risco sanitário.",
+          "o ACE substitui o ACS nas visitas de puericultura e acompanhamento de hipertensos."
+        ],
+        answer: 1,
+        comment: "Diferença clássica em prova: a residência na área de atuação desde a publicação do edital é requisito para o ACS (art. 6º), não para o ACE (art. 7º)."
+      },
+      {
+        id: 5,
+        category: "lei",
+        topic: "Lei 11.350/2006",
+        banca: "Estilo CETAP",
+        text: "A jornada semanal de trabalho do ACE, para fazer jus ao piso salarial profissional nacional fixado na Lei nº 11.350/2006, é de:",
+        options: [
+          "20 horas semanais.",
+          "30 horas semanais.",
+          "40 horas semanais.",
+          "44 horas semanais."
+        ],
+        answer: 2,
+        comment: "O art. 9º-A da Lei 11.350/2006 estabelece jornada de 40 horas semanais para o piso nacional (com distribuição entre campo/comunidade e formação)."
+      },
+      {
+        id: 6,
+        category: "lei",
+        topic: "Trabalho de Campo",
+        banca: "Estilo FADESP",
+        text: "Durante a visita domiciliar de rotina, o morador recusa a entrada do ACE para inspeção do quintal. A conduta correta do agente é:",
+        options: [
+          "forçar a entrada com apoio policial imediatamente.",
+          "registrar a recusa, orientar o morador sobre o risco sanitário e comunicar a supervisão para os encaminhamentos legais cabíveis.",
+          "aplicar larvicida pelo muro sem autorização.",
+          "ignorar definitivamente o imóvel e apagá-lo do cadastro."
+        ],
+        answer: 1,
+        comment: "A abordagem inicial é educativa e administrativa; a recusa deve ser registrada e reportada à coordenação para seguir o fluxo legal."
+      },
+      {
+        id: 7,
+        category: "lei",
+        topic: "Trabalho de Campo",
+        banca: "Estilo CETAP",
+        text: "Ao identificar um imóvel com sintomas suspeitos de dengue ou malária durante a visita, o ACE deve:",
+        options: [
+          "fechar o diagnóstico e iniciar medicação domiciliar.",
+          "orientar a procura imediata pela unidade de saúde e notificar/comunicar a equipe conforme o fluxo local.",
+          "aguardar o encerramento do bimestre para relatar no sistema.",
+          "encaminhar diretamente para internação hospitalar por conta própria."
+        ],
+        answer: 1,
+        comment: "O ACE não diagnostica nem prescreve tratamento; seu papel é orientar, encaminhar à unidade de saúde de referência e comunicar o caso."
+      },
+      {
+        id: 8,
+        category: "lei",
+        topic: "Territorialização",
+        banca: "Estilo FADESP",
+        text: "São considerados exemplos de Pontos Estratégicos (PE) no controle vetorial:",
+        options: [
+          "apartamentos residenciais acima do 5º andar.",
+          "cemitérios, borracharias, ferros-velhos e depósitos de materiais recicláveis.",
+          "consultórios odontológicos sem área externa.",
+          "bibliotecas climatizadas sem reservatórios abertos."
+        ],
+        answer: 1,
+        comment: "Pontos estratégicos concentram grande quantidade de potenciais criadouros e exigem ciclos de inspeção quinzenais (14 a 15 dias) nas diretrizes de dengue."
+      },
+      {
+        id: 9,
+        category: "lei",
+        topic: "Lei 11.350/2006",
+        banca: "Estilo CETAP",
+        text: "É permitida a contratação temporária ou terceirizada de ACE?",
+        options: [
+          "Sim, sempre que o município desejar reduzir custos administrativos.",
+          "Não, sendo vedada em qualquer hipótese, inclusive em surtos epidêmicos.",
+          "É vedada, salvo na hipótese de combate a surtos epidêmicos, na forma da lei aplicável.",
+          "Sim, desde que o contrato tenha duração superior a 10 anos."
+        ],
+        answer: 2,
+        comment: "O art. 16 da Lei 11.350/2006 veda contratação temporária/terceirizada de ACS e ACE, exceto para combate a surtos epidêmicos."
+      },
+      {
+        id: 10,
+        category: "lei",
+        topic: "Lei 11.350/2006",
+        banca: "Estilo FADESP",
+        text: "Qual requisito de conclusão é obrigatório para o ingresso na função de ACE segundo a Lei nº 11.350/2006?",
+        options: [
+          "Apenas entrevista presencial com o secretário de saúde.",
+          "Ter concluído, com aproveitamento, curso de formação inicial com carga horária mínima de 40 horas.",
+          "Possuir carteira nacional de habilitação categoria D.",
+          "Ter atuado previamente por 2 anos em hospital particular."
+        ],
+        answer: 1,
+        comment: "A Lei 11.350/2006 exige conclusão com aproveitamento de curso de formação inicial (mínimo de 40 horas)."
+      },
+
+      // --- BLOCO 2: CONTROLE DE VETORES (11–20) ---
+      {
+        id: 11,
+        category: "vetores",
+        topic: "Aedes aegypti",
+        banca: "Estilo CETAP / FADESP",
+        text: "O ciclo de vida do mosquito Aedes aegypti compreende as seguintes fases, na ordem correta:",
+        options: [
+          "ovo, ninfa, larva e adulto.",
+          "ovo, larva, pupa e adulto.",
+          "larva, ovo, crisálida e adulto.",
+          "ovo, pupa, larva e adulto."
+        ],
+        answer: 1,
+        comment: "Por ser um inseto holometábolo (metamorfose completa), o Aedes aegypti passa pelas fases de ovo, larva (4 estádios), pupa e adulto."
+      },
+      {
+        id: 12,
+        category: "vetores",
+        topic: "Aedes aegypti",
+        banca: "Estilo CETAP",
+        text: "Sobre os hábitos da fêmea do Aedes aegypti, é correto afirmar que ela:",
+        options: [
+          "alimenta-se exclusivamente de néctar vegetal e não pica seres humanos.",
+          "tem hábito predominantemente noturno e deposita os ovos apenas em água suja de esgoto.",
+          "realiza o repasto sanguíneo (hematofagia) para maturação dos ovos, com atividade preferencialmente diurna.",
+          "morre imediatamente após a primeira postura de ovos."
+        ],
+        answer: 2,
+        comment: "Apenas a fêmea é hematófaga (precisa de sangue para maturar ovos) e tem hábito principalmente diurno (início da manhã e fim da tarde)."
+      },
+      {
+        id: 13,
+        category: "vetores",
+        topic: "LIRAa / Índices",
+        banca: "Estilo FADESP",
+        text: "No Levantamento Rápido de Índices para Aedes aegypti (LIRAa), o Índice de Infestação Predial (IIP) representa:",
+        options: [
+          "a porcentagem de imóveis positivos (com larvas/pupas de Aedes aegypti) em relação ao total de imóveis pesquisados.",
+          "o número de casos graves de dengue notificados por bairro.",
+          "a quantidade média de inseticida gasto por quarteirão.",
+          "o percentual de moradores vacinados contra a febre amarela."
         ],
         answer: 0,
-        summary: "Enquanto o ACS foca na promoção da saúde junto às famílias, o ACE atua prioritariamente na vigilância ambiental e controle de vetores/endemias."
+        comment: "IIP = (imóveis positivos / imóveis pesquisados) × 100. Classificação do MS: <1% satisfatório; 1% a 3,9% alerta; ≥4% risco."
       },
-
-      // Ética e Legislação
       {
-        topic: "Ética no Serviço Público",
-        q: "Quais são os cinco princípios constitucionais da Administração Pública no art. 37 da Constituição (LIMPE)?",
+        id: 14,
+        category: "vetores",
+        topic: "LIRAa / Índices",
+        banca: "Estilo CETAP",
+        text: "Um município apresentou Índice de Infestação Predial (IIP) de 4,5% no LIRAa. De acordo com o Ministério da Saúde, esse município encontra-se em situação de:",
         options: [
-          "Legalidade, Moralidade, Eficiência, Hierarquia e Publicidade.",
-          "Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.",
-          "Legalidade, Publicidade, Eficiência, Disciplina e Moralidade.",
-          "Impessoalidade, Hierarquia, Moralidade, Eficiência e Supremacia."
-        ],
-        answer: 1,
-        summary: "LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência."
-      },
-      {
-        topic: "Ética no Serviço Público",
-        q: "Um servidor que atende primeiro um familiar que chegou depois viola principalmente o princípio da:",
-        options: ["Eficiência.", "Publicidade.", "Impessoalidade.", "Legalidade."],
-        answer: 2,
-        summary: "A impessoalidade proíbe favorecimentos pessoais, exigindo tratamento igualitário a todos os cidadãos."
-      },
-      {
-        topic: "Ética no Serviço Público",
-        q: "Comentar com vizinhos o diagnóstico ou situação de saúde de uma família acompanhada viola o dever de:",
-        options: ["Publicidade administrativa.", "Sigilo profissional.", "Eficiência.", "Hierarquia funcional."],
-        answer: 1,
-        summary: "Informações obtidas no exercício profissional devem ser protegidas pelo sigilo profissional."
-      },
-
-      // Epidemiologia
-      {
-        topic: "Epidemiologia",
-        q: "Quando o número de casos de dengue em um mês supera muito o esperado (média histórica) para a região, caracteriza-se:",
-        options: ["Endemia.", "Pandemia.", "Epidemia.", "Prevalência."],
-        answer: 2,
-        summary: "Epidemia ocorre quando os casos ultrapassam o limite esperado para aquela região e período."
-      },
-      {
-        topic: "Epidemiologia",
-        q: "O conceito de incidência corresponde ao:",
-        options: [
-          "Número total de casos existentes em um momento.",
-          "Número de casos novos em um determinado período.",
-          "Número de óbitos causados pela doença.",
-          "Número de internações relacionadas à doença."
-        ],
-        answer: 1,
-        summary: "Incidência = casos novos em um período. Prevalência = todos os casos existentes em um momento."
-      },
-      {
-        topic: "Epidemiologia",
-        q: "Uma campanha de vacinação em massa é exemplo clássico de prevenção:",
-        options: ["Primária.", "Secundária.", "Terciária.", "Quaternária."],
-        answer: 0,
-        summary: "A prevenção primária busca evitar o surgimento da doença antes que ela ocorra."
-      },
-
-      // Atribuições do ACE
-      {
-        topic: "Atribuições do ACE",
-        q: "Ao identificar um imóvel com recipientes acumulando água, o ACE deve inicialmente:",
-        options: [
-          "Aplicar inseticida em todo o imóvel.",
-          "Orientar o morador, eliminar ou tratar os criadouros e registrar a ação.",
-          "Solicitar interdição imediata da residência.",
-          "Encaminhar apenas à vigilância sanitária."
-        ],
-        answer: 1,
-        summary: "A prioridade do ACE é orientar o morador, eliminar/tratar os criadouros e registrar a visita."
-      },
-      {
-        topic: "Atribuições do ACE",
-        q: "Constitui atribuição do ACE, EXCETO:",
-        options: [
-          "Inspeção de imóveis.",
-          "Identificação de criadouros.",
-          "Realização de diagnóstico clínico de arboviroses.",
-          "Orientação da população sobre prevenção."
+          "satisfatório (baixo risco).",
+          "alerta (médio risco).",
+          "risco (alto risco de surto/epidemia).",
+          "erradicação confirmada."
         ],
         answer: 2,
-        summary: "O ACE não realiza diagnóstico clínico nem prescreve medicamentos — isso compete a profissionais habilitados da assistência."
+        comment: "Parâmetros oficiais do LIRAa: abaixo de 1% = satisfatório; de 1% a 3,9% = alerta; igual ou superior a 4% = risco."
       },
       {
-        topic: "Atribuições do ACE",
-        q: "Se o morador resistir à entrada do ACE para inspeção, a conduta mais adequada é:",
+        id: 15,
+        category: "vetores",
+        topic: "Controle Vetorial",
+        banca: "Estilo FADESP",
+        text: "A eliminação física de recipientes, vedação de caixas d'água e limpeza de calhas classificam-se como método de controle:",
         options: [
-          "Forçar a entrada no imóvel.",
-          "Explicar os objetivos da visita e buscar a colaboração do morador.",
-          "Encerrar definitivamente o acompanhamento do endereço.",
-          "Aplicar multa imediatamente."
-        ],
-        answer: 1,
-        summary: "O diálogo e a abordagem educativa são fundamentais para conquistar a colaboração do morador."
-      },
-
-      // Controle de Vetores (Dengue, Zika, Chikungunya)
-      {
-        topic: "Controle de Vetores",
-        q: "Um recipiente seco há semanas continua oferecendo risco de proliferação do Aedes aegypti porque:",
-        options: [
-          "As pupas sobrevivem meses sem água.",
-          "Os ovos do mosquito resistem à dessecação por meses.",
-          "As larvas ficam em dormência no solo.",
-          "O adulto deposita larvas prontas."
-        ],
-        answer: 1,
-        summary: "Os ovos do Aedes aegypti resistem por meses em ambiente seco e eclodem ao entrar em contato com a água."
-      },
-      {
-        topic: "Controle de Vetores",
-        q: "Qual é a sequência correta do ciclo biológico do Aedes aegypti?",
-        options: [
-          "Ovo → Pupa → Larva → Adulto.",
-          "Larva → Ovo → Adulto → Pupa.",
-          "Ovo → Larva → Pupa → Adulto.",
-          "Adulto → Ovo → Pupa → Larva."
+          "químico.",
+          "biológico.",
+          "mecânico (ou físico).",
+          "espacial (UBV)."
         ],
         answer: 2,
-        summary: "As fases aquáticas são ovo, larva e pupa, seguidas pela fase terrestre/alada (adulto)."
+        comment: "O controle mecânico impede a proliferação do vetor pela remoção, vedação ou destruição de criadouros — é a medida mais sustentável."
       },
       {
-        topic: "Controle de Vetores",
-        q: "A eliminação física dos recipientes e criadouros corresponde ao controle:",
-        options: ["Biológico.", "Mecânico.", "Químico.", "Laboratorial."],
-        answer: 1,
-        summary: "O controle mecânico é a remoção física dos criadouros e é a estratégia mais eficaz e duradoura."
-      },
-      {
-        topic: "Controle de Vetores",
-        q: "Uma característica clínica frequentemente associada à chikungunya é:",
+        id: 16,
+        category: "vetores",
+        topic: "Arboviroses",
+        banca: "Estilo CETAP / FADESP",
+        text: "Assinale a alternativa que apresenta apenas doenças transmitidas pelo mosquito Aedes aegypti:",
         options: [
-          "Comprometimento apenas respiratório.",
-          "Dor articular intensa e prolongada.",
-          "Transmissão exclusivamente alimentar.",
-          "Ausência completa de sintomas."
-        ],
-        answer: 1,
-        summary: "A chikungunya se destaca pela dor articular intensa, que pode persistir por longos períodos."
-      },
-
-      // Outras Endemias
-      {
-        topic: "Outras Endemias",
-        q: "A leishmaniose é transmitida pela picada do:",
-        options: ["Aedes aegypti.", "Barbeiro.", "Mosquito-palha (flebotomíneo).", "Anopheles."],
-        answer: 2,
-        summary: "O vetor da leishmaniose é o flebotomíneo, conhecido popularmente como mosquito-palha."
-      },
-      {
-        topic: "Outras Endemias",
-        q: "A malária é causada por protozoários do gênero Plasmodium e transmitida pela fêmea do mosquito:",
-        options: ["Aedes aegypti.", "Culex.", "Anopheles.", "Flebotomíneo."],
-        answer: 2,
-        summary: "No Brasil, o principal vetor da malária pertence ao gênero Anopheles."
-      },
-      {
-        topic: "Outras Endemias",
-        q: "Associe corretamente: I-Leishmaniose, II-Malária, III-Doença de Chagas. ( ) Anopheles ( ) Barbeiro ( ) Mosquito-palha.",
-        options: ["II — III — I", "I — II — III", "III — I — II", "II — I — III"],
-        answer: 0,
-        summary: "Malária → Anopheles (II); Doença de Chagas → Barbeiro (III); Leishmaniose → Mosquito-palha (I)."
-      },
-
-      // Vigilância em Saúde e Manejo de Criadouros
-      {
-        topic: "Vigilância em Saúde",
-        q: "Quando um reservatório de água não pode ser eliminado nem vedado adequadamente, utiliza-se o:",
-        options: [
-          "Tratamento focal como medida complementar.",
-          "Isolamento do bairro.",
-          "Abandono da inspeção.",
-          "Uso exclusivo de repelente pessoal."
+          "Dengue, zika, chikungunya e febre amarela urbana.",
+          "Dengue, malária, doença de Chagas e leishmaniose.",
+          "Zika, tuberculose, hanseníase e chikungunya.",
+          "Malária, esquistossomose, dengue e leptospirose."
         ],
         answer: 0,
-        summary: "O tratamento focal (larvicida) complementa o controle quando não é possível eliminar ou vedar o criadouro."
+        comment: "O Aedes aegypti transmite dengue, zika, chikungunya e febre amarela urbana. Malária é transmitida por Anopheles; Chagas, por triatomíneos."
       },
       {
-        topic: "Vigilância em Saúde",
-        q: "Sobre o controle químico de vetores, é INCORRETO afirmar:",
+        id: 17,
+        category: "vetores",
+        topic: "LIRAa / Depósitos",
+        banca: "Estilo FADESP",
+        text: "Na classificação de depósitos utilizada pelo Programa Nacional de Controle da Dengue (LIRAa), as caixas d'água elevadas ligadas à rede de abastecimento pertencem ao grupo:",
         options: [
-          "Larvicidas atuam nas formas imaturas.",
-          "Adulticidas atuam nos mosquitos adultos.",
-          "O uso indiscriminado pode reduzir a efetividade.",
-          "O controle químico substitui completamente o controle mecânico."
+          "A1 (armazenamento de água elevado).",
+          "B (depósitos móveis, como vasos e pratos).",
+          "C (depósitos fixos, como calhas e ralos).",
+          "E (depósitos naturais, como bromélias)."
         ],
-        answer: 3,
-        summary: "O controle químico não substitui o mecânico; deve ser usado de forma racional e complementar."
+        answer: 0,
+        comment: "Grupo A1 = reservatórios elevados ligados à rede; A2 = armazenamento ao nível do solo; B = móveis; C = fixos; D1 = pneus; D2 = lixo; E = naturais."
       },
       {
-        topic: "Vigilância em Saúde",
-        q: "O controle biológico de vetores utiliza:",
+        id: 18,
+        category: "vetores",
+        topic: "Controle Químico",
+        banca: "Estilo CETAP",
+        text: "A nebulização espacial a Ultra Baixo Volume (UBV / 'fumacê') tem como principal finalidade:",
         options: [
-          "Apenas inseticidas sintéticos.",
-          "Organismos vivos ou seus derivados.",
-          "Reformas estruturais exclusivamente.",
-          "Vacinação da população."
+          "substituir definitivamente as visitas domiciliares de rotina.",
+          "eliminar larvas e ovos no fundo de caixas d'água.",
+          "eliminar rapidamente os mosquitos adultos (alados) durante surtos/epidemias para interromper a transmissão.",
+          "proteger o imóvel por efeito residual de 6 meses."
+        ],
+        answer: 2,
+        comment: "O UBV atua apenas sobre mosquitos adultos em voo e não tem efeito residual nem elimina ovos/larvas. É medida complementar em surtos."
+      },
+      {
+        id: 19,
+        category: "vetores",
+        topic: "Biologia do Vetor",
+        banca: "Estilo CETAP",
+        text: "Os ovos do Aedes aegypti destacam-se epidemiologicamente porque:",
+        options: [
+          "são depositados apenas em água corrente e morrem em 2 horas no seco.",
+          "são resistentes à dessecação, podendo permanecer viáveis por meses (até cerca de um ano) em ambiente seco.",
+          "eclodem exclusivamente no inverno.",
+          "são visíveis a olho nu com o tamanho de uma ervilha."
         ],
         answer: 1,
-        summary: "O controle biológico usa organismos vivos ou seus derivados para auxiliar na redução dos vetores."
+        comment: "A resistência à dessecação é uma adaptação crítica: mesmo após secar o recipiente, os ovos podem eclodir quando voltarem a ter contato com água."
+      },
+      {
+        id: 20,
+        category: "vetores",
+        topic: "Controle Biológico",
+        banca: "Estilo FADESP",
+        text: "Qual exemplo corresponde a um método de controle biológico de larvas de mosquitos?",
+        options: [
+          "Aplicação de larvicida químico organofosforado.",
+          "Perfuração de latas e garrafas.",
+          "Uso de peixes larvófagos ou da bactéria Bacillus thuringiensis israelensis (Bti).",
+          "Uso de telas milimétricas em janelas."
+        ],
+        answer: 2,
+        comment: "Bti e peixes predadores de larvas são exemplos clássicos de controle biológico."
+      },
+
+      // --- BLOCO 3: OUTRAS ENDEMIAS — FOCO REGIÃO NORTE (21–30) ---
+      {
+        id: 21,
+        category: "endemias",
+        topic: "Malária",
+        banca: "Estilo CETAP / FADESP",
+        text: "A malária, endemia de grande relevância na Região Amazônica, é transmitida pela picada da fêmea infectada do mosquito do gênero:",
+        options: [
+          "Aedes.",
+          "Culex.",
+          "Anopheles (conhecido como mosquito-prego).",
+          "Lutzomyia."
+        ],
+        answer: 2,
+        comment: "O vetor da malária é a fêmea do gênero Anopheles (no Brasil, especialmente Anopheles darlingi)."
+      },
+      {
+        id: 22,
+        category: "endemias",
+        topic: "Malária",
+        banca: "Estilo CETAP",
+        text: "No Brasil, o agente etiológico mais frequente da malária é:",
+        options: [
+          "Plasmodium vivax.",
+          "Trypanosoma cruzi.",
+          "Leishmania chagasi.",
+          "Wuchereria bancrofti."
+        ],
+        answer: 0,
+        comment: "Plasmodium vivax responde pela maioria dos casos no Brasil, enquanto Plasmodium falciparum está mais associado às formas graves."
+      },
+      {
+        id: 23,
+        category: "endemias",
+        topic: "Malária",
+        banca: "Estilo FADESP",
+        text: "Qual é o exame considerado padrão-ouro para o diagnóstico laboratorial da malária na rede básica do SUS?",
+        options: [
+          "Raio-X de tórax.",
+          "Gota espessa (exame microscópico de sangue).",
+          "Exame de urina tipo I.",
+          "Teste cutâneo de PPD."
+        ],
+        answer: 1,
+        comment: "A gota espessa permite identificar o parasito, a espécie e a densidade parasitária, sendo o método padrão no Brasil."
+      },
+      {
+        id: 24,
+        category: "endemias",
+        topic: "Doença de Chagas",
+        banca: "Estilo CETAP / FADESP",
+        text: "Na transmissão vetorial clássica da doença de Chagas, o protozoário Trypanosoma cruzi é transmitido ao ser humano principalmente por meio de:",
+        options: [
+          "saliva injetada diretamente pelo barbeiro no momento da picada.",
+          "fezes contaminadas do barbeiro (triatomíneo), depositadas próximas ao local da picada ou mucosas.",
+          "inalação de poeira em ambientes fechados.",
+          "contato com água de enchente."
+        ],
+        answer: 1,
+        comment: "O Trypanosoma cruzi está presente nas fezes do triatomíneo e penetra pelo local da picada (ao coçar) ou por mucosas."
+      },
+      {
+        id: 25,
+        category: "endemias",
+        topic: "Doença de Chagas",
+        banca: "Estilo CETAP",
+        text: "No Pará e na Região Norte, tem ganhado destaque epidemiológico a transmissão oral da doença de Chagas, frequentemente associada:",
+        options: [
+          "ao consumo de alimentos contaminados com fezes ou insetos triturados (como açaí ou caldo de cana sem boas práticas de higiene).",
+          "ao consumo de peixes cozidos acima de 100 °C.",
+          "à transfusão sanguínea obrigatória.",
+          "à picada do mosquito Aedes albopictus."
+        ],
+        answer: 0,
+        comment: "Tema muito cobrado por bancas paraenses (CETAP/FADESP): a transmissão oral envolve ingestão de alimentos (ex.: açaí, bacaba, caldo de cana) contaminados com o vetor."
+      },
+      {
+        id: 26,
+        category: "endemias",
+        topic: "Leishmaniose",
+        banca: "Estilo FADESP",
+        text: "O vetor responsável pela transmissão das leishmanioses (visceral e tegumentar) no Brasil é o flebotomíneo conhecido popularmente como:",
+        options: [
+          "barbeiro.",
+          "caramujo africano.",
+          "mosquito-palha (gênero Lutzomyia).",
+          "mosquito-prego."
+        ],
+        answer: 2,
+        comment: "As leishmanioses são transmitidas por fêmeas de flebotomíneos do gênero Lutzomyia (mosquito-palha, birigui, cangalhinha)."
+      },
+      {
+        id: 27,
+        category: "endemias",
+        topic: "Leishmaniose Visceral",
+        banca: "Estilo CETAP",
+        text: "No ambiente urbano, o principal reservatório doméstico da Leishmaniose Visceral (calazar) é:",
+        options: [
+          "o cão doméstico (Canis lupus familiaris).",
+          "o gato doméstico.",
+          "o pombo urbano.",
+          "o morcego hematófago."
+        ],
+        answer: 0,
+        comment: "O cão é o principal reservatório urbano da Leishmaniose Visceral no Brasil, sendo fundamental o manejo ambiental e controle de matéria orgânica."
+      },
+      {
+        id: 28,
+        category: "endemias",
+        topic: "Leptospirose",
+        banca: "Estilo FADESP",
+        text: "A leptospirose é uma zoonose de ocorrência frequente após chuvas e enchentes, sendo transmitida principalmente pelo contato com água ou lama contaminada pela urina de:",
+        options: [
+          "aves migratórias.",
+          "roedores infectados (especialmente ratos urbanos).",
+          "caramujos do gênero Biomphalaria.",
+          "moscas domésticas."
+        ],
+        answer: 1,
+        comment: "Causada pela bactéria Leptospira, penetra pela pele com lesões ou pele íntegra imersa por longos períodos em água contaminada por urina de rato."
+      },
+      {
+        id: 29,
+        category: "endemias",
+        topic: "Esquistossomose",
+        banca: "Estilo CETAP",
+        text: "Na esquistossomose mansônica (barriga-d'água), o hospedeiro intermediário é:",
+        options: [
+          "o caramujo aquático do gênero Biomphalaria.",
+          "o mosquito Culex quinquefasciatus.",
+          "o barbeiro Triatoma infestans.",
+          "o cão doméstico."
+        ],
+        answer: 0,
+        comment: "O ciclo depende do lançamento de fezes humanas com ovos em coleções hídricas onde vivem caramujos Biomphalaria, que liberam cercárias."
+      },
+      {
+        id: 30,
+        category: "endemias",
+        topic: "Raiva",
+        banca: "Estilo FADESP",
+        text: "Em caso de mordedura por cão ou gato suspeito de raiva, a primeira orientação imediata à vítima antes de procurar atendimento médico é:",
+        options: [
+          "cauterizar o ferimento com álcool ou pó de café.",
+          "lavar imediatamente o ferimento com água corrente e sabão em abundância.",
+          "fechar o corte com esparadrapo sem lavar.",
+          "aguardar 15 dias para ver se surge febre."
+        ],
+        answer: 1,
+        comment: "Lavar imediatamente com água e sabão reduz significativamente a carga viral no local da agressão, seguida de avaliação médica para profilaxia."
+      },
+
+      // --- BLOCO 4: VIGILÂNCIA, SUS, PNAB & EPI (31–40) ---
+      {
+        id: 31,
+        category: "vigilancia",
+        topic: "Vigilância Epidemiológica",
+        banca: "Estilo CETAP / FADESP",
+        text: "Na epidemiologia, entende-se por ENDEMIA:",
+        options: [
+          "a ocorrência de casos de uma doença em nível mundial, atingindo vários continentes.",
+          "a presença habitual/constante de uma doença ou agente infeccioso em determinada área geográfica dentro de limites esperados.",
+          "um aumento súbito e muito acima do esperado em um único dia.",
+          "o desaparecimento total de um agravo em todo o planeta."
+        ],
+        answer: 1,
+        comment: "Endemia = ocorrência habitual esperada em uma área; Epidemia = aumento acima do esperado; Pandemia = distribuição mundial."
+      },
+      {
+        id: 32,
+        category: "vigilancia",
+        topic: "Notificação Compulsória",
+        banca: "Estilo CETAP",
+        text: "O principal sistema oficial utilizado no Brasil para registro e processamento de doenças e agravos de notificação compulsória é o:",
+        options: [
+          "SINAN (Sistema de Informação de Agravos de Notificação).",
+          "CNES (Cadastro Nacional de Estabelecimentos de Saúde).",
+          "SIH (Sistema de Informações Hospitalares).",
+          "SISAB (exclusivo para estoque de medicamentos)."
+        ],
+        answer: 0,
+        comment: "O SINAN é o sistema oficial para notificação e investigação de agravos de notificação compulsória."
+      },
+      {
+        id: 33,
+        category: "vigilancia",
+        topic: "Notificação Compulsória",
+        banca: "Estilo FADESP",
+        text: "Um caso de doença de notificação compulsória IMEDIATA deve ser comunicado às autoridades de saúde em até:",
+        options: [
+          "24 horas.",
+          "7 dias corridos.",
+          "30 dias corridos.",
+          "90 dias corridos."
+        ],
+        answer: 0,
+        comment: "A notificação imediata ocorre em até 24 horas (pelos meios mais rápidos disponíveis) para permitir resposta rápida de controle."
+      },
+      {
+        id: 34,
+        category: "vigilancia",
+        topic: "Vigilância Ambiental",
+        banca: "Estilo CETAP",
+        text: "Um surto epidêmico caracteriza-se por:",
+        options: [
+          "casos isolados sem qualquer relação entre si em estados diferentes.",
+          "elevação do número de casos de um agravo acima do esperado em uma área geográfica delimitada e específica (como um bairro, escola ou creche).",
+          "ausência total de casos durante 5 anos consecutivos.",
+          "doença exclusivamente crônica não transmissível."
+        ],
+        answer: 1,
+        comment: "Surto é um tipo de epidemia restrita a um espaço/comunidade delimitada com aumento acima do esperado."
+      },
+      {
+        id: 35,
+        category: "vigilancia",
+        topic: "Segurança / EPI",
+        banca: "Estilo FADESP",
+        text: "No manuseio e aplicação de inseticidas e larvicidas químicos, o uso correto dos Equipamentos de Proteção Individual (EPI):",
+        options: [
+          "é opcional em áreas abertas e ventiladas.",
+          "é obrigatório para reduzir o risco de intoxicação aguda ou crônica do agente.",
+          "é de responsabilidade financeira exclusiva do ACE.",
+          "dispensa a higienização das mãos após o trabalho."
+        ],
+        answer: 1,
+        comment: "O empregador deve fornecer EPIs adequados e em bom estado; o ACE deve utilizá-los corretamente conforme o risco da atividade."
+      },
+      {
+        id: 36,
+        category: "vigilancia",
+        topic: "Saneamento e Saúde",
+        banca: "Estilo CETAP",
+        text: "O descarte inadequado de resíduos sólidos urbanos e a falta de drenagem pluvial favorecem diretamente a proliferação de:",
+        options: [
+          "apenas doenças genéticas hereditárias.",
+          "vetores como mosquitos e roedores, aumentando a incidência de arboviroses e leptospirose.",
+          "doenças exclusivamente autoimunes.",
+          "apenas infecções hospitalares cirúrgicas."
+        ],
+        answer: 1,
+        comment: "Saneamento básico deficiente gera abrigo, água acumulada e alimento para vetores e animais sinantrópicos."
+      },
+      {
+        id: 37,
+        category: "vigilancia",
+        topic: "Lei 8.080/90",
+        banca: "Estilo CETAP / FADESP",
+        text: "Na Lei nº 8.080/1990, o princípio do SUS que assegura o acesso às ações e serviços de saúde a todos os cidadãos, sem discriminação de qualquer natureza, é a:",
+        options: [
+          "universalidade.",
+          "integralidade.",
+          "equidade.",
+          "hierarquização."
+        ],
+        answer: 0,
+        comment: "Universalidade = saúde é direito de todos. Integralidade = cuidado completo (promoção, prevenção, cura, reabilitação). Equidade = tratar desiguais conforme sua necessidade."
+      },
+      {
+        id: 38,
+        category: "vigilancia",
+        topic: "Lei 8.142/90",
+        banca: "Estilo FADESP",
+        text: "Segundo a Lei nº 8.142/1990, os Conselhos de Saúde têm caráter permanente e deliberativo, contando com representação dos usuários na proporção de:",
+        options: [
+          "25% do total de membros.",
+          "50% do total de membros (paridade em relação ao conjunto dos demais segmentos).",
+          "75% do total de membros.",
+          "10% do total de membros."
+        ],
+        answer: 1,
+        comment: "Regra clássica de prova: 50% usuários, 25% trabalhadores da saúde e 25% gestores/prestadores."
+      },
+      {
+        id: 39,
+        category: "vigilancia",
+        topic: "Educação em Saúde",
+        banca: "Estilo CETAP",
+        text: "Em ações de mobilização comunitária conduzidas pelo ACE, a estratégia mais eficaz para reduzir criadouros domiciliares a longo prazo é:",
+        options: [
+          "aplicar multas pesadas sem qualquer orientação prévia.",
+          "orientar de forma dialógica, adaptada à realidade local, incentivando a responsabilidade compartilhada e a inspeção semanal pelos moradores.",
+          "realizar visitas apenas uma vez por ano em período seco.",
+          "proibir qualquer planta em residências urbanas."
+        ],
+        answer: 1,
+        comment: "A mudança de comportamento sustentável exige educação em saúde contínua, escuta ativa e participação da comunidade."
+      },
+      {
+        id: 40,
+        category: "vigilancia",
+        topic: "Controle de Qualidade",
+        banca: "Estilo FADESP",
+        text: "Na visita domiciliar em que o morador está ausente (imóvel fechado), o procedimento padrão do ACE é:",
+        options: [
+          "marcar o imóvel como inspecionado e livre de focos.",
+          "registrar a pendência como imóvel fechado/pendência para retorno posterior conforme programação de recuperação.",
+          "excluir o imóvel do quarteirão.",
+          "notificar a família por abandono."
+        ],
+        answer: 1,
+        comment: "Imóvel fechado nunca deve ser baixado como inspecionado/negativo; deve ser registrado como pendência para tentativa de recuperação."
       }
     ];
 
-    const TOPICS = ["Misto (Todas)", ...new Set(QUESTIONS.map(q => q.topic))];
+    const letters = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "quiz_ace_cetap_fadesp_v1";
 
-    let selectedTopic = "Misto (Todas)";
-    let selectedQty = 5;
-    let pool = [];
+    // Estado persistente: { [questionId]: chosenIndex }
+    let savedAnswers = {};
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) savedAnswers = JSON.parse(raw);
+    } catch (e) {
+      savedAnswers = {};
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedAnswers));
+      } catch (e) {}
+    }
+
+    let currentList = [];
     let currentIndex = 0;
-    let score = 0;
-    let combo = 0;
-    let maxCombo = 0;
-    let correctCount = 0;
-    let wrongItems = [];
-    let answered = false;
+    let currentMode = "all";
+    let sessionAnswers = {};
 
-    const $ = id => document.getElementById(id);
+    const menuView = document.getElementById("menu-view");
+    const quizView = document.getElementById("quiz-view");
+    const resultView = document.getElementById("result-view");
+    const gabaritoView = document.getElementById("gabarito-view");
 
-    function loadStorage() {
-      const best = Number(localStorage.getItem("ace_quiz_best") || 0);
-      $("bestScore").textContent = best;
-      const history = JSON.parse(localStorage.getItem("ace_quiz_history") || "[]");
-      if (history.length > 0) {
-        $("historyBox").classList.remove("hidden");
-        $("historyList").innerHTML = history.slice(0, 4).map(h => `
-          <div class="history-item">
-            <span><strong>${h.topic}</strong> • ${h.correct}/${h.total} acertos</span>
-            <strong>${h.score} pts</strong>
-          </div>
-        `).join("");
-      }
-    }
+    const totalAnsweredEl = document.getElementById("total-answered");
+    const totalCorrectEl = document.getElementById("total-correct");
+    const totalWrongEl = document.getElementById("total-wrong");
+    const wrongCountLabel = document.getElementById("wrong-count-label");
 
-    function renderTopics() {
-      $("topicsGrid").innerHTML = TOPICS.map(t => {
-        const count = t === "Misto (Todas)"
-          ? QUESTIONS.length
-          : QUESTIONS.filter(q => q.topic === t).length;
-        return `
-          <button class="topic-btn ${t === selectedTopic ? "active" : ""}" data-topic="${t}">
-            ${t}
-            <span>${count} ${count === 1 ? "questão" : "questões"}</span>
-          </button>
-        `;
-      }).join("");
+    const progressLabel = document.getElementById("progress-label");
+    const sessionScoreEl = document.getElementById("session-score");
+    const progressFill = document.getElementById("progress-fill");
+    const qBanca = document.getElementById("q-banca");
+    const qTopic = document.getElementById("q-topic");
+    const qText = document.getElementById("q-text");
+    const optionsEl = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackText = document.getElementById("feedback-text");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
 
-      document.querySelectorAll(".topic-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedTopic = btn.dataset.topic;
-          renderTopics();
-        });
+    const finalScore = document.getElementById("final-score");
+    const finalMessage = document.getElementById("final-message");
+    const reviewList = document.getElementById("review-list");
+    const gabaritoGrid = document.getElementById("gabarito-grid");
+
+    function updateGlobalStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach((q) => {
+        if (savedAnswers[q.id] !== undefined) {
+          answered++;
+          if (savedAnswers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
       });
+
+      totalAnsweredEl.textContent = `Respondidas: ${answered}/${questions.length}`;
+      totalCorrectEl.textContent = `Acertos: ${correct}`;
+      totalWrongEl.textContent = `Erros: ${wrong}`;
+      wrongCountLabel.textContent = wrong === 1 ? "1 questão para revisar" : `${wrong} questões para revisar`;
     }
 
-    document.querySelectorAll(".qty-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".qty-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedQty = btn.dataset.qty === "all" ? "all" : Number(btn.dataset.qty);
-      });
-    });
+    function showView(view) {
+      [menuView, quizView, resultView, gabaritoView].forEach((v) => v.classList.add("hidden"));
+      view.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function startQuiz(mode) {
+      currentMode = mode;
+      if (mode === "all") {
+        currentList = [...questions];
+      } else if (mode === "wrong") {
+        currentList = questions.filter((q) => savedAnswers[q.id] !== undefined && savedAnswers[q.id] !== q.answer);
+        if (currentList.length === 0) {
+          alert("Você ainda não tem erros salvos para revisar.");
+          return;
+        }
+      } else {
+        currentList = questions.filter((q) => q.category === mode);
       }
-      return copy;
-    }
 
-    function startQuiz() {
-      const base = selectedTopic === "Misto (Todas)"
-        ? QUESTIONS
-        : QUESTIONS.filter(q => q.topic === selectedTopic);
-      const shuffled = shuffle(base);
-      pool = selectedQty === "all" ? shuffled : shuffled.slice(0, Math.min(selectedQty, shuffled.length));
-
+      sessionAnswers = {};
       currentIndex = 0;
-      score = 0;
-      combo = 0;
-      maxCombo = 0;
-      correctCount = 0;
-      wrongItems = [];
-
-      $("homeScreen").classList.add("hidden");
-      $("resultScreen").classList.add("hidden");
-      $("quizScreen").classList.remove("hidden");
-      $("reviewList").classList.add("hidden");
-
+      showView(quizView);
       renderQuestion();
     }
 
+    function getSessionScore() {
+      return currentList.reduce((acc, q) => acc + (sessionAnswers[q.id] === q.answer ? 1 : 0), 0);
+    }
+
     function renderQuestion() {
-      answered = false;
-      const item = pool[currentIndex];
-      const letters = ["A", "B", "C", "D"];
+      const q = currentList[currentIndex];
+      const chosen = sessionAnswers[q.id];
 
-      $("qCounter").textContent = `${currentIndex + 1} / ${pool.length}`;
-      $("scoreDisplay").textContent = score;
-      $("qTopic").textContent = item.topic;
-      $("qText").textContent = item.q;
-      $("progressFill").style.width = `${((currentIndex) / pool.length) * 100}%`;
+      progressLabel.textContent = `Questão ${currentIndex + 1} de ${currentList.length} (ID #${q.id})`;
+      sessionScoreEl.textContent = `Acertos na sessão: ${getSessionScore()}`;
+      progressFill.style.width = `${((currentIndex + 1) / currentList.length) * 100}%`;
 
-      if (combo >= 2) {
-        $("comboPill").textContent = `Combo x${combo} (+5)`;
-        $("comboPill").classList.remove("hidden");
+      qBanca.textContent = q.banca;
+      qTopic.textContent = q.topic;
+      qText.textContent = q.text;
+
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt}</span>`;
+
+        if (chosen !== undefined) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => selectAnswer(q, idx));
+        }
+
+        optionsEl.appendChild(btn);
+      });
+
+      if (chosen !== undefined) {
+        const isCorrect = chosen === q.answer;
+        feedback.className = `feedback show ${isCorrect ? "ok" : "err"}`;
+        feedbackTitle.textContent = isCorrect
+          ? "Resposta correta"
+          : `Incorreta — gabarito: ${letters[q.answer]}`;
+        feedbackText.textContent = q.comment;
+        nextBtn.disabled = false;
       } else {
-        $("comboPill").classList.add("hidden");
+        feedback.className = "feedback";
+        nextBtn.disabled = true;
       }
 
-      $("optionsBox").innerHTML = item.options.map((opt, idx) => `
-        <button class="opt-btn" data-idx="${idx}">
-          <span class="opt-letter">${letters[idx]}</span>
-          <span>${opt}</span>
-        </button>
-      `).join("");
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === currentList.length - 1 ? "Ver resultado" : "Próxima";
+    }
 
-      $("summaryBox").classList.add("hidden");
-      $("summaryBox").className = "summary-box hidden";
-      $("nextBtn").classList.add("hidden");
-      $("nextBtn").textContent = currentIndex === pool.length - 1 ? "Ver Resultado" : "Próxima";
+    function selectAnswer(q, idx) {
+      sessionAnswers[q.id] = idx;
+      savedAnswers[q.id] = idx;
+      saveState();
+      updateGlobalStats();
+      renderQuestion();
+    }
 
-      document.querySelectorAll(".opt-btn").forEach(btn => {
-        btn.addEventListener("click", () => selectOption(Number(btn.dataset.idx)));
+    function showResult() {
+      const score = getSessionScore();
+      const total = currentList.length;
+      const pct = Math.round((score / total) * 100);
+
+      finalScore.textContent = `${score}/${total} (${pct}%)`;
+      if (pct >= 85) {
+        finalMessage.textContent = "Excelente desempenho. Nível muito competitivo para CETAP e FADESP.";
+      } else if (pct >= 65) {
+        finalMessage.textContent = "Bom resultado. Revise as questões erradas abaixo para subir ainda mais.";
+      } else {
+        finalMessage.textContent = "Vale refazer este bloco e usar o modo Revisar Erros.";
+      }
+
+      reviewList.innerHTML = "";
+      currentList.forEach((q, idx) => {
+        const ok = sessionAnswers[q.id] === q.answer;
+        const div = document.createElement("div");
+        div.className = `review-item ${ok ? "ok" : "err"}`;
+        div.innerHTML = `<strong>${idx + 1}. [#${q.id}] ${ok ? "Acertou" : "Errou"} — Gabarito: ${letters[q.answer]}</strong>${q.comment}`;
+        reviewList.appendChild(div);
+      });
+
+      showView(resultView);
+    }
+
+    function renderGabarito() {
+      gabaritoGrid.innerHTML = "";
+      questions.forEach((q) => {
+        const cell = document.createElement("div");
+        cell.className = "gab-cell";
+        cell.innerHTML = `<span class="num">${q.id}</span><span class="ans">${letters[q.answer]}</span>`;
+        gabaritoGrid.appendChild(cell);
       });
     }
 
-    function selectOption(idx) {
-      if (answered) return;
-      answered = true;
+    // Eventos
+    document.querySelectorAll(".topic-btn").forEach((btn) => {
+      btn.addEventListener("click", () => startQuiz(btn.dataset.mode));
+    });
 
-      const item = pool[currentIndex];
-      const buttons = document.querySelectorAll(".opt-btn");
-      buttons.forEach(b => (b.disabled = true));
-
-      const isCorrect = idx === item.answer;
-      buttons[item.answer].classList.add("correct");
-
-      if (isCorrect) {
-        combo++;
-        if (combo > maxCombo) maxCombo = combo;
-        correctCount++;
-        const bonus = combo >= 2 ? 5 : 0;
-        score += 10 + bonus;
-        $("scoreDisplay").textContent = score;
-
-        $("summaryBox").className = "summary-box ok";
-        $("summaryHead").textContent = bonus ? `Acertou! +10 pts (+${bonus} combo)` : "Acertou! +10 pts";
-      } else {
-        buttons[idx].classList.add("wrong");
-        combo = 0;
-        wrongItems.push({ ...item, chosen: idx });
-
-        $("summaryBox").className = "summary-box err";
-        $("summaryHead").textContent = `Resposta incorreta — Gabarito: ${["A","B","C","D"][item.answer]}`;
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
       }
+    });
 
-      $("summaryText").textContent = item.summary;
-      $("summaryBox").classList.remove("hidden");
-      $("nextBtn").classList.remove("hidden");
-      $("progressFill").style.width = `${((currentIndex + 1) / pool.length) * 100}%`;
-    }
-
-    function finishQuiz() {
-      $("quizScreen").classList.add("hidden");
-      $("resultScreen").classList.remove("hidden");
-
-      const total = pool.length;
-      const wrong = total - correctCount;
-      const acc = Math.round((correctCount / total) * 100);
-
-      $("finalPoints").textContent = `${score} pts`;
-      $("statCorrect").textContent = correctCount;
-      $("statWrong").textContent = wrong;
-      $("statAcc").textContent = `${acc}%`;
-      $("statMaxCombo").textContent = maxCombo;
-
-      let msg = "Continue praticando, você vai chegar lá!";
-      if (acc >= 90) msg = "Excelente desempenho! Rumo à aprovação!";
-      else if (acc >= 70) msg = "Ótimo resultado! Revise os erros para gabaritar.";
-      $("finalMsg").textContent = msg;
-
-      const best = Number(localStorage.getItem("ace_quiz_best") || 0);
-      if (score > best) {
-        localStorage.setItem("ace_quiz_best", String(score));
-        $("bestScore").textContent = score;
-      }
-
-      const history = JSON.parse(localStorage.getItem("ace_quiz_history") || "[]");
-      history.unshift({ topic: selectedTopic, correct: correctCount, total, score });
-      localStorage.setItem("ace_quiz_history", JSON.stringify(history.slice(0, 10)));
-      loadStorage();
-
-      if (wrongItems.length > 0) {
-        $("reviewBtn").classList.remove("hidden");
-        $("reviewList").innerHTML = wrongItems.map(w => `
-          <div class="review-item">
-            <div class="ri-q">${w.q}</div>
-            <div class="ri-ans">Correta: ${["A","B","C","D"][w.answer]}) ${w.options[w.answer]}</div>
-            <div class="ri-com">${w.summary}</div>
-          </div>
-        `).join("");
-      } else {
-        $("reviewBtn").classList.add("hidden");
-        $("reviewList").classList.add("hidden");
-      }
-    }
-
-    $("startBtn").addEventListener("click", startQuiz);
-    $("nextBtn").addEventListener("click", () => {
-      if (currentIndex < pool.length - 1) {
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < currentList.length - 1) {
         currentIndex++;
         renderQuestion();
       } else {
-        finishQuiz();
+        showResult();
       }
     });
-    $("quitBtn").addEventListener("click", () => {
-      $("quizScreen").classList.add("hidden");
-      $("homeScreen").classList.remove("hidden");
-    });
-    $("playAgainBtn").addEventListener("click", startQuiz);
-    $("chooseTopicBtn").addEventListener("click", () => {
-      $("resultScreen").classList.add("hidden");
-      $("homeScreen").classList.remove("hidden");
-    });
-    $("reviewBtn").addEventListener("click", () => {
-      $("reviewList").classList.toggle("hidden");
+
+    document.getElementById("home-btn").addEventListener("click", () => {
+      updateGlobalStats();
+      showView(menuView);
     });
 
-    renderTopics();
-    loadStorage();
+    document.getElementById("back-menu-btn").addEventListener("click", () => {
+      updateGlobalStats();
+      showView(menuView);
+    });
+
+    document.getElementById("retry-btn").addEventListener("click", () => startQuiz(currentMode));
+
+    document.getElementById("open-gabarito-btn").addEventListener("click", () => {
+      renderGabarito();
+      showView(gabaritoView);
+    });
+
+    document.getElementById("close-gabarito-btn").addEventListener("click", () => showView(menuView));
+
+    document.getElementById("reset-progress-btn").addEventListener("click", () => {
+      if (confirm("Deseja apagar todo o progresso salvo neste aparelho?")) {
+        savedAnswers = {};
+        saveState();
+        updateGlobalStats();
+      }
+    });
+
+    updateGlobalStats();
   </script>
 </body>
 </html>
